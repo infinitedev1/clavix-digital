@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mailvance Case Study – Clavix Digital</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" crossorigin="anonymous" />
+    <script src="https://kit.fontawesome.com/1cbbb02fe6.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/slick.css" />
+    <link rel="stylesheet" href="assets/css/slick-theme.css" />
+    <link rel="stylesheet" href="assets/css/aos.css" />
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="icon" type="image/png" href="assets/img/logo.svg" />
+
+    <style>
+      /* ── Case Study Detail Page Styles ── */
+      .cs__hero {
+        background-color: var(--body-clr);
+        padding: 80px 0 60px;
+      }
+      .cs__hero_tag {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--btn-clr);
+        margin-bottom: 20px;
+      }
+      .cs__hero h1 {
+        color: var(--grayWhite-clr);
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 58px;
+        max-width: 820px;
+      }
+      @media (max-width: 991px) {
+        .cs__hero h1 { font-size: 36px; line-height: 44px; }
+      }
+      @media (max-width: 576px) {
+        .cs__hero h1 { font-size: 28px; line-height: 36px; }
+      }
+
+      /* Meta bar */
+      .cs__meta {
+        background-color: #1a2e2c;
+        border-top: 1px solid rgba(227,236,231,0.1);
+        border-bottom: 1px solid rgba(227,236,231,0.1);
+        padding: 28px 0;
+      }
+      .cs__meta_item label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--btn-clr);
+        margin-bottom: 6px;
+      }
+      .cs__meta_item p {
+        color: var(--grayWhite-clr);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      @media (max-width: 768px) {
+        .cs__meta_item { margin-bottom: 20px; }
+      }
+
+      /* Quote box */
+      .cs__quote {
+        background-color: var(--main-clr);
+        border-radius: 14px;
+        padding: 36px 40px;
+        margin: 50px 0 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      @media (max-width: 768px) {
+        .cs__quote { flex-direction: column; padding: 28px 24px; gap: 16px; }
+      }
+      .cs__quote_avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 3px solid var(--btn-clr);
+      }
+      .cs__quote blockquote {
+        color: var(--grayWhite-clr);
+        font-size: 16px;
+        line-height: 26px;
+        font-style: italic;
+        margin: 0 0 14px;
+      }
+      .cs__quote_author strong {
+        display: block;
+        color: var(--btn-clr);
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .cs__quote_author span {
+        color: rgba(227,236,231,0.7);
+        font-size: 13px;
+      }
+
+      /* Stats strip */
+      .cs__stats {
+        background-color: #588983;
+        border-radius: 14px;
+        padding: 50px 60px;
+        margin: 60px 0;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+      @media (max-width: 768px) {
+        .cs__stats { padding: 36px 28px; }
+      }
+      .cs__stats_item { flex: 1; min-width: 140px; }
+      .cs__stats_num {
+        font-family: "Kanit", sans-serif;
+        font-size: 52px;
+        font-weight: 700;
+        color: var(--btn-clr);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 768px) {
+        .cs__stats_num { font-size: 38px; }
+      }
+      .cs__stats_label {
+        color: var(--grayWhite-clr);
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 500;
+      }
+
+      /* Body layout */
+      .cs__body {
+        padding: 70px 0 100px;
+      }
+      .cs__body h2 {
+        font-family: "Kanit", sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--secondary-clr);
+        margin-top: 60px;
+        margin-bottom: 20px;
+        padding-top: 24px;
+        border-top: 2px solid #e3ece7;
+      }
+      .cs__body h2:first-child {
+        margin-top: 0;
+        border-top: none;
+        padding-top: 0;
+      }
+      @media (max-width: 768px) {
+        .cs__body h2 { font-size: 26px; }
+      }
+      .cs__body p {
+        color: #6e6f75;
+        font-size: 16px;
+        line-height: 28px;
+        margin-bottom: 18px;
+      }
+
+      /* Highlights box */
+      .cs__highlights {
+        background-color: #f0f5f2;
+        border-left: 4px solid var(--main-clr);
+        border-radius: 0 10px 10px 0;
+        padding: 24px 28px;
+        margin: 24px 0 30px;
+      }
+      .cs__highlights h4 {
+        font-family: "Kanit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--main-clr);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .cs__highlights ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .cs__highlights ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--secondary-clr);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 24px;
+        margin-bottom: 10px;
+      }
+      .cs__highlights ul li:last-child { margin-bottom: 0; }
+      .cs__highlights ul li i {
+        color: var(--main-clr);
+        font-size: 14px;
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      /* ── Content Images (like original page screenshots) ── */
+      .cs__img_block {
+        margin: 32px 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+        border: 1px solid #e3ece7;
+        background: #f8faf9;
+      }
+      .cs__img_block img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+      }
+      .cs__img_block figcaption {
+        background-color: #f0f5f2;
+        border-top: 1px solid #e3ece7;
+        padding: 12px 20px;
+        font-size: 13px;
+        color: #6e6f75;
+        font-style: italic;
+        text-align: center;
+      }
+
+      /* inline callout quote inside body */
+      .cs__inline_quote {
+        background-color: var(--body-clr);
+        border-radius: 10px;
+        padding: 28px 32px;
+        margin: 28px 0;
+        border-left: 4px solid var(--btn-clr);
+      }
+      .cs__inline_quote p {
+        color: var(--grayWhite-clr) !important;
+        font-size: 16px;
+        font-style: italic;
+        margin: 0;
+      }
+      .cs__inline_quote cite {
+        display: block;
+        color: var(--btn-clr);
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 10px;
+        font-style: normal;
+      }
+
+      /* Sticky TOC */
+      .cs__toc {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        margin-bottom: 40px;
+        position: sticky;
+        top: 20px;
+      }
+      .cs__toc h5 {
+        font-family: "Kanit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--secondary-clr);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .cs__toc ul { list-style: none; padding: 0; margin: 0; }
+      .cs__toc ul li { margin-bottom: 10px; }
+      .cs__toc ul li a {
+        color: #6e6f75;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cs__toc ul li a:hover { color: var(--main-clr); }
+      .cs__toc ul li a i { font-size: 11px; color: var(--btn-clr); }
+
+      /* More Case Studies */
+      .cs__more {
+        background-color: var(--body-clr);
+        padding: 80px 0;
+      }
+      .cs__more h2 {
+        font-family: "Kanit", sans-serif;
+        color: var(--grayWhite-clr);
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 50px;
+        text-align: center;
+      }
+      @media (max-width: 768px) {
+        .cs__more h2 { font-size: 28px; margin-bottom: 36px; }
+      }
+      .cs__more_card {
+        background-color: #1a2e2c;
+        border-radius: 14px;
+        padding: 30px;
+        height: 100%;
+        transition: all 0.4s;
+        border: 1px solid rgba(227,236,231,0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cs__more_card:hover {
+        background-color: #243d3b;
+        border-color: var(--btn-clr);
+        transform: translateY(-4px);
+      }
+      .cs__more_card h4 {
+        color: var(--grayWhite-clr);
+        font-family: "Kanit", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 26px;
+        margin-bottom: 16px;
+        transition: all 0.3s;
+      }
+      .cs__more_card:hover h4 { color: var(--btn-clr); }
+      .cs__more_card_meta {
+        font-size: 13px;
+        color: rgba(227,236,231,0.6);
+        margin-bottom: 12px;
+        display: block;
+      }
+      .cs__more_card_tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .cs__more_card_tags span {
+        background-color: rgba(65,121,114,0.3);
+        color: var(--btn-clr);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+
+      /* CTA */
+      .cs__cta {
+        background-color: var(--main-clr);
+        padding: 80px 0;
+        text-align: center;
+      }
+      .cs__cta h2 {
+        font-family: "Kanit", sans-serif;
+        color: var(--grayWhite-clr);
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 52px;
+      }
+      @media (max-width: 768px) {
+        .cs__cta h2 { font-size: 30px; line-height: 40px; }
+      }
+      .cs__cta .common__btn {
+        background-color: var(--btn-clr);
+        color: var(--secondary-clr);
+        border-color: var(--btn-clr);
+        font-size: 16px;
+        padding: 18px 40px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ─────────────────── HEADER ─────────────────── -->
+    <header class="header">
+      <div class="header__top d-lg-block d-none">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center header__top_left">
+              <p class="d-flex align-items-center time">
+                <i class="bi bi-clock"></i>
+                <span>&nbsp; Working Hours :</span>
+              </p>
+              <p><span>Monday - Friday,</span> <span>10am - 05pm</span></p>
+            </div>
+            <div class="d-flex align-items-center header__top_contact">
+              <p class="email">Clavixdigital@gmail.com</p>
+              <ul class="d-flex align-items-center icons">
+                <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-youtube"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header__bottom">
+        <div class="container">
+          <div class="d-flex align-items-center justify-content-between">
+            <a href="index.html" class="d-flex align-items-center header__bottom_logo">
+              <img src="assets/img/logo.svg" alt="" />
+              <h5>Clavix Digital</h5>
+            </a>
+            <nav class="header__bottom_navbar">
+              <ul class="d-xl-flex menu__list">
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="index.html">Home</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="about.html">About Us</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="services.html">Services</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="casestudies.html">Case Studies</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="contact.html">Contact Us</a>
+                  </div>
+                </li>
+              </ul>
+            </nav>
+            <div class="d-xl-block d-none">
+              <a href="contact.html" class="common__btn">
+                <span>Get Started Now</span>
+                <img src="assets/icons/arrow-up-right.svg" alt="" />
+              </a>
+            </div>
+            <div class="menu__icon d-block d-xl-none">
+              <i class="bi bi-list"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ─────────────────── END HEADER ─────────────────── -->
+
+    <!-- ─────────────────── HERO ─────────────────── -->
+    <section class="cs__hero">
+      <div class="container">
+        <span class="cs__hero_tag">Case Study</span>
+        <h1
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-offset="0"
+          data-aos-duration="1000"
+        >
+          The Content Machine That Generated 100,000 Visits for B2B SaaS
+          (Without a Headcount Increase)
+        </h1>
+      </div>
+    </section>
+    <!-- ─────────────────── END HERO ─────────────────── -->
+
+    <!-- ─────────────────── META BAR ─────────────────── -->
+    <div class="cs__meta">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+            <label>Industry</label>
+            <p>Marketing Automation Platform</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="150" data-aos-offset="0" data-aos-duration="800">
+            <label>Location</label>
+            <p>UK</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" data-aos-duration="800">
+            <label>Timeframe</label>
+            <p>April 1st, 2023 to Ongoing</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="250" data-aos-offset="0" data-aos-duration="800">
+            <label>Services</label>
+            <p>Content Creation · Content Marketing Audit · Strategy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END META BAR ─────────────────── -->
+
+    <!-- ─────────────────── QUOTE ─────────────────── -->
+    <div class="container">
+      <div class="cs__quote"
+        data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+        <img
+          src="assets/img/about/Rectangle105.png"
+          alt="Nick Dimitriou"
+          class="cs__quote_avatar"
+        />
+        <div>
+          <p style="color:var(--btn-clr); font-weight:700; font-size:18px; margin-bottom:10px;">Mailvance</p>
+          <blockquote>
+            "If you are looking for a long-term content partner who can quickly
+            understand your industry and make swift changes to their content
+            production process, this is the right fit!"
+          </blockquote>
+          <div class="cs__quote_author">
+            <strong>Nick Dimitriou</strong>
+            <span>Head of Growth, Mailvance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END QUOTE ─────────────────── -->
+
+    <!-- ─────────────────── STATS STRIP ─────────────────── -->
+    <div class="container">
+      <div class="cs__stats"
+        data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">5M+</div>
+          <div class="cs__stats_label">Organic Impressions</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">100K</div>
+          <div class="cs__stats_label">Organic Clicks</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">38</div>
+          <div class="cs__stats_label">Pieces of Content Published</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">25%</div>
+          <div class="cs__stats_label">Reduction in Headcount Reliance</div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END STATS STRIP ─────────────────── -->
+
+    <!-- ─────────────────── MAIN BODY ─────────────────── -->
+    <div class="container">
+      <div class="row">
+
+        <!-- TOC Sidebar - Desktop only -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="cs__toc"
+            data-aos="fade-right" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+            <h5>Contents</h5>
+            <ul>
+              <li><a href="#the-company"><i class="bi bi-chevron-right"></i> The Company</a></li>
+              <li><a href="#growth-summary"><i class="bi bi-chevron-right"></i> Growth Summary</a></li>
+              <li><a href="#challenges"><i class="bi bi-chevron-right"></i> The Challenges</a></li>
+              <li><a href="#solution"><i class="bi bi-chevron-right"></i> The Solution</a></li>
+              <li><a href="#results"><i class="bi bi-chevron-right"></i> The Results</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Article Body -->
+        <div class="col-lg-9">
+          <div class="cs__body">
+
+            <!-- ── The Company ── -->
+            <h2 id="the-company">The Company</h2>
+            <p>
+              Mailvance is an email marketing and marketing automation platform
+              designed to help businesses streamline their marketing efforts. It
+              offers features such as email campaign creation, marketing
+              automation workflows, landing page design, and advanced analytics.
+            </p>
+            <p>
+              With its user-friendly interface, Mailvance enables users to easily
+              manage and segment their email lists, personalize email content,
+              and track campaign performance in real-time.
+            </p>
+
+            <!-- ── Growth Summary ── -->
+            <h2 id="growth-summary">Growth Summary</h2>
+            <p>
+              Within less than 12 months, we helped Mailvance get more than
+              5,000,000 organic impressions, 100,000 organic clicks, and
+              hundreds of free trials — all with just 38 pieces of content
+              published as of writing this case study.
+            </p>
+            <p>
+              We achieved that through a mix of net new content and updating
+              existing content that underperformed. Our partnership continues to
+              expand with new services including content marketing strategy,
+              content marketing audit, original content creation, product-focused
+              content creation, and social media content creation.
+            </p>
+
+            <!-- ── Challenges ── -->
+            <h2 id="challenges">The Challenges</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Limited internal resources and headcount freeze</li>
+                <li><i class="bi bi-check-circle-fill"></i> Limited content creation capacity and decreased publishing velocity</li>
+                <li><i class="bi bi-check-circle-fill"></i> Needed an experienced partner to outsource a significant amount of content production</li>
+                <li><i class="bi bi-check-circle-fill"></i> Lacked editorial processes, SOPs, and proper content writer training and onboarding</li>
+                <li><i class="bi bi-check-circle-fill"></i> Started running out of topics and needed a strategic compass for content marketing</li>
+              </ul>
+            </div>
+            <p>
+              Mailvance wasn't new to content creation and using organic search
+              as a distribution channel. The company's Head of Growth built a
+              well-oiled organic growth machine over the years and turned it into
+              their best user acquisition channel.
+            </p>
+            <p>
+              However, in the months before we started working together, the team
+              had to deal with limited internal resources and a headcount freeze.
+              As a result, the company's publishing velocity dropped
+              significantly — to the point that Mailvance was only publishing or
+              updating 9 pieces of content in total monthly.
+            </p>
+            <p>
+              On top of that, the company started to witness the first signs of a
+              plateau in terms of organic growth. The company needed a strategic
+              partner who had done it before, understood its needs and unique
+              situation, and had extensive experience with B2B SaaS companies.
+            </p>
+
+            <!-- ── Solution ── -->
+            <h2 id="solution">The Solution</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Helped the company pick up its publishing pace without increasing headcount</li>
+                <li><i class="bi bi-check-circle-fill"></i> Established editorial guidelines, checklists, and SOPs that streamline the content creation process</li>
+                <li><i class="bi bi-check-circle-fill"></i> Pointed the company to a new direction and uncovered untapped content marketing opportunities</li>
+              </ul>
+            </div>
+            <p>
+              When we started working with Mailvance, our first focus was helping
+              identify opportunities for content updates since the website's
+              traffic had reached a plateau. After a content marketing audit, we
+              identified several opportunities for improving underperforming
+              content.
+            </p>
+
+            <!-- IMAGE 1 — Content Pipeline / Weighting System screenshot -->
+            <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/content-pipeline.png"
+                alt="Clavix Digital content pipeline and weighting system used for Mailvance"
+              />
+              <figcaption>Our content pipeline & opportunity weighting system used for Mailvance</figcaption>
+            </figure>
+
+            <p>
+              At the same time, we identified net new content opportunities and
+              uncovered uncharted territory for topical areas the client hadn't
+              considered before. Then, we focused on establishing a strong
+              foundation for the editorial process through an editorial guidelines
+              document and a checklist our team would use when creating content.
+            </p>
+
+            <div class="cs__inline_quote">
+              <p>"Clavix Digital's async communication style has been great, allowing us to easily communicate and quickly address any issues that may arise or seek clarifications on deliverables."</p>
+              <cite>— Nick Dimitriou, Head of Growth · Mailvance</cite>
+            </div>
+
+            <!-- ── Results ── -->
+            <h2 id="results">The Results</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> 5,000,000 organic impressions and 100,000 organic clicks</li>
+                <li><i class="bi bi-check-circle-fill"></i> Hundreds of free trials generated</li>
+                <li><i class="bi bi-check-circle-fill"></i> 'Performance outliers' driving real conversions, not just clicks or sessions</li>
+                <li><i class="bi bi-check-circle-fill"></i> 25% reduction in headcount reliance</li>
+                <li><i class="bi bi-check-circle-fill"></i> 12% increase in total organic traffic</li>
+              </ul>
+            </div>
+            <p>
+              At the time of writing this case study, Clavix Digital has
+              published 38 pieces on Mailvance's blog. These 38 pieces of
+              content have generated 5,000,000 organic impressions, 100,000
+              organic clicks, and hundreds of free trials.
+            </p>
+            <p>
+              As shown in the Impact Report below, our content has significantly
+              contributed to new website visits and an uplift in total organic
+              traffic. Since working together, Mailvance has seen a 12% increase
+              in total traffic.
+            </p>
+
+            <!-- IMAGE 2 — Traffic / Impressions growth chart screenshot -->
+            <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/traffic-growth.png"
+                alt="Mailvance organic traffic and impressions growth chart"
+              />
+              <figcaption>Organic impressions & traffic growth — Mailvance Impact Report</figcaption>
+            </figure>
+
+            <p>
+              But traffic without conversions is vanity. And even though not
+              every single piece of content generates conversions, some pieces
+              stand out as clear performance outliers — driving actual free-trial
+              signups and contributing meaningfully to the bottom line.
+            </p>
+
+            <div class="cs__inline_quote">
+              <p>"If you are looking for a long-term content partner who can quickly understand your industry and make swift changes to their content production process, Clavix Digital is the right fit!"</p>
+              <cite>— Nick Dimitriou, Head of Growth · Mailvance</cite>
+            </div>
+
+          </div>
+        </div>
+        <!-- End Article Body -->
+
+      </div>
+    </div>
+    <!-- ─────────────────── END MAIN BODY ─────────────────── -->
+
+    <!-- ─────────────────── MORE CASE STUDIES ─────────────────── -->
+    <section class="testimonial ">
+       
+    </section>
+    <!-- ─────────────────── END MORE CASE STUDIES ─────────────────── -->
+
+
+
+    <!-- ─────────────────── FOOTER ─────────────────── -->
+ <footer class="footer">
+      <div class="container">
+
+        <!-- -------Logo and socal icon -->
+        <div class="row footer__lo_co" style="padding-top: 50px;">
+          <div class="col-12">
+            <div class="d-flex justify-content-center">
+              <a href="" class="d-flex align-items-center footer__logo">
+                <img src="assets/img/logo_white.svg" alt="" />
+                <h5>Clavix Digital</h5>
+              </a>
+            </div>
+           
+          </div>
+        </div>
+        <!-- -------Logo and socal icon -->
+        <hr class="footer__border" />
+        <!-- ---- Info -->
+        <div class="row footer__info " >
+          <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+            <div class="footer__info_address">
+              <h3 class="footer__info_group">Address</h3>
+              <p>2096 New Market, New Road North West Bengal, NY, USA</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Our Contact</h3>
+              <ul class="footer__info_contact">
+                <li>
+                  <img src="assets/icons/Frame5.svg" alt="" />
+                  <p>clavixdigital@gmail.com</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame6.svg" alt="" />
+                  <p>+48 93939 0239</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame7.svg" alt="" />
+                  <p>Mon - Fri 10:00 - 18:00</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Quick Links</h3>
+              <ul>
+                <li>
+                  <a href="">Home</a>
+                </li>
+                <li>
+                  <a href="">Our All Services</a>
+                </li>
+                <li>
+                  <a href="">About Clavix Digital</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Help</h3>
+              <ul>
+                <li>
+                  <a href="">Contact Us</a>
+                </li>
+                <li>
+                  <a href="">FAQ's</a>
+                </li>
+                <li>
+                  <a href="">Privacy Pllicy</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- ---- Info -->
+
+        <div class="row footer__copyright">
+          <div class="col-12">
+            <hr class="footer__border" />
+            <p class="text-center">
+              © Copyright 2025 All Rights Reserved by <a href="">Clavix Digital</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- ─────────────────── END FOOTER ─────────────────── -->
+
+    <script src="assets/js/jquery-1.12.4.min.js"></script>
+    <script src="assets/bootstrap/bootstrap.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

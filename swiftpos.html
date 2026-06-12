@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwiftPOS Case Study – Clavix Digital</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" crossorigin="anonymous" />
+    <script src="https://kit.fontawesome.com/1cbbb02fe6.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/slick.css" />
+    <link rel="stylesheet" href="assets/css/slick-theme.css" />
+    <link rel="stylesheet" href="assets/css/aos.css" />
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="icon" type="image/png" href="assets/img/logo.svg" />
+
+    <style>
+      /* ── Case Study Detail Page Styles ── */
+      .cs__hero {
+        background-color: var(--body-clr);
+        padding: 80px 0 60px;
+      }
+      .cs__hero_tag {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--btn-clr);
+        margin-bottom: 20px;
+      }
+      .cs__hero h1 {
+        color: var(--grayWhite-clr);
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 58px;
+        max-width: 820px;
+      }
+      @media (max-width: 991px) {
+        .cs__hero h1 { font-size: 36px; line-height: 44px; }
+      }
+      @media (max-width: 576px) {
+        .cs__hero h1 { font-size: 28px; line-height: 36px; }
+      }
+
+      /* Meta bar */
+      .cs__meta {
+        background-color: #1a2e2c;
+        border-top: 1px solid rgba(227,236,231,0.1);
+        border-bottom: 1px solid rgba(227,236,231,0.1);
+        padding: 28px 0;
+      }
+      .cs__meta_item label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--btn-clr);
+        margin-bottom: 6px;
+      }
+      .cs__meta_item p {
+        color: var(--grayWhite-clr);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      @media (max-width: 768px) {
+        .cs__meta_item { margin-bottom: 20px; }
+      }
+
+      /* Quote box */
+      .cs__quote {
+        background-color: var(--main-clr);
+        border-radius: 14px;
+        padding: 36px 40px;
+        margin: 50px 0 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      @media (max-width: 768px) {
+        .cs__quote { flex-direction: column; padding: 28px 24px; gap: 16px; }
+      }
+      .cs__quote_avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 3px solid var(--btn-clr);
+      }
+      .cs__quote blockquote {
+        color: var(--grayWhite-clr);
+        font-size: 16px;
+        line-height: 26px;
+        font-style: italic;
+        margin: 0 0 14px;
+      }
+      .cs__quote_author strong {
+        display: block;
+        color: var(--btn-clr);
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .cs__quote_author span {
+        color: rgba(227,236,231,0.7);
+        font-size: 13px;
+      }
+
+      /* Stats strip */
+      .cs__stats {
+        background-color: #588983;
+        border-radius: 14px;
+        padding: 50px 60px;
+        margin: 60px 0;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+      @media (max-width: 768px) {
+        .cs__stats { padding: 36px 28px; }
+      }
+      .cs__stats_item { flex: 1; min-width: 140px; }
+      .cs__stats_num {
+        font-family: "Kanit", sans-serif;
+        font-size: 52px;
+        font-weight: 700;
+        color: var(--btn-clr);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 768px) {
+        .cs__stats_num { font-size: 38px; }
+      }
+      .cs__stats_label {
+        color: var(--grayWhite-clr);
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 500;
+      }
+
+      /* Body layout */
+      .cs__body {
+        padding: 70px 0 100px;
+      }
+      .cs__body h2 {
+        font-family: "Kanit", sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--secondary-clr);
+        margin-top: 60px;
+        margin-bottom: 20px;
+        padding-top: 24px;
+        border-top: 2px solid #e3ece7;
+      }
+      .cs__body h2:first-child {
+        margin-top: 0;
+        border-top: none;
+        padding-top: 0;
+      }
+      @media (max-width: 768px) {
+        .cs__body h2 { font-size: 26px; }
+      }
+      .cs__body p {
+        color: #6e6f75;
+        font-size: 16px;
+        line-height: 28px;
+        margin-bottom: 18px;
+      }
+
+      /* Highlights box */
+      .cs__highlights {
+        background-color: #f0f5f2;
+        border-left: 4px solid var(--main-clr);
+        border-radius: 0 10px 10px 0;
+        padding: 24px 28px;
+        margin: 24px 0 30px;
+      }
+      .cs__highlights h4 {
+        font-family: "Kanit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--main-clr);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .cs__highlights ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .cs__highlights ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--secondary-clr);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 24px;
+        margin-bottom: 10px;
+      }
+      .cs__highlights ul li:last-child { margin-bottom: 0; }
+      .cs__highlights ul li i {
+        color: var(--main-clr);
+        font-size: 14px;
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      /* ── Content Images ── */
+      .cs__img_block {
+        margin: 32px 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+        border: 1px solid #e3ece7;
+        background: #f8faf9;
+      }
+      .cs__img_block img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+      }
+      .cs__img_block figcaption {
+        background-color: #f0f5f2;
+        border-top: 1px solid #e3ece7;
+        padding: 12px 20px;
+        font-size: 13px;
+        color: #6e6f75;
+        font-style: italic;
+        text-align: center;
+      }
+
+      /* inline callout quote inside body */
+      .cs__inline_quote {
+        background-color: var(--body-clr);
+        border-radius: 10px;
+        padding: 28px 32px;
+        margin: 28px 0;
+        border-left: 4px solid var(--btn-clr);
+      }
+      .cs__inline_quote p {
+        color: var(--grayWhite-clr) !important;
+        font-size: 16px;
+        font-style: italic;
+        margin: 0;
+      }
+      .cs__inline_quote cite {
+        display: block;
+        color: var(--btn-clr);
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 10px;
+        font-style: normal;
+      }
+
+      /* Sticky TOC */
+      .cs__toc {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        margin-bottom: 40px;
+        position: sticky;
+        top: 20px;
+      }
+      .cs__toc h5 {
+        font-family: "Kanit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--secondary-clr);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .cs__toc ul { list-style: none; padding: 0; margin: 0; }
+      .cs__toc ul li { margin-bottom: 10px; }
+      .cs__toc ul li a {
+        color: #6e6f75;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cs__toc ul li a:hover { color: var(--main-clr); }
+      .cs__toc ul li a i { font-size: 11px; color: var(--btn-clr); }
+
+      /* CTA */
+      .cs__cta {
+        background-color: var(--main-clr);
+        padding: 80px 0;
+        text-align: center;
+      }
+      .cs__cta h2 {
+        font-family: "Kanit", sans-serif;
+        color: var(--grayWhite-clr);
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 52px;
+      }
+      @media (max-width: 768px) {
+        .cs__cta h2 { font-size: 30px; line-height: 40px; }
+      }
+      .cs__cta .common__btn {
+        background-color: var(--btn-clr);
+        color: var(--secondary-clr);
+        border-color: var(--btn-clr);
+        font-size: 16px;
+        padding: 18px 40px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ─────────────────── HEADER ─────────────────── -->
+    <header class="header">
+      <div class="header__top d-lg-block d-none">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center header__top_left">
+              <p class="d-flex align-items-center time">
+                <i class="bi bi-clock"></i>
+                <span>&nbsp; Working Hours :</span>
+              </p>
+              <p><span>Monday - Friday,</span> <span>10am - 05pm</span></p>
+            </div>
+            <div class="d-flex align-items-center header__top_contact">
+              <p class="email">Clavixdigital@gmail.com</p>
+              <ul class="d-flex align-items-center icons">
+                <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-youtube"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header__bottom">
+        <div class="container">
+          <div class="d-flex align-items-center justify-content-between">
+            <a href="index.html" class="d-flex align-items-center header__bottom_logo">
+              <img src="assets/img/logo.svg" alt="" />
+              <h5>Clavix Digital</h5>
+            </a>
+            <nav class="header__bottom_navbar">
+              <ul class="d-xl-flex menu__list">
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="index.html">Home</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="about.html">About Us</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="services.html">Services</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="casestudies.html">Case Studies</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="contact.html">Contact Us</a>
+                  </div>
+                </li>
+              </ul>
+            </nav>
+            <div class="d-xl-block d-none">
+              <a href="contact.html" class="common__btn">
+                <span>Get Started Now</span>
+                <img src="assets/icons/arrow-up-right.svg" alt="" />
+              </a>
+            </div>
+            <div class="menu__icon d-block d-xl-none">
+              <i class="bi bi-list"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ─────────────────── END HEADER ─────────────────── -->
+
+    <!-- ─────────────────── HERO ─────────────────── -->
+    <section class="cs__hero">
+      <div class="container">
+        <span class="cs__hero_tag">Case Study</span>
+        <h1
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-offset="0"
+          data-aos-duration="1000"
+        >
+          The POS Growth Engine That Increased Merchant Signups &amp; Transaction Volume for a B2B Point of Sale Brand
+        </h1>
+      </div>
+    </section>
+    <!-- ─────────────────── END HERO ─────────────────── -->
+
+    <!-- ─────────────────── META BAR ─────────────────── -->
+    <div class="cs__meta">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+            <label>Industry</label>
+            <p>Point of Sale (POS) Solutions</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="150" data-aos-offset="0" data-aos-duration="800">
+            <label>Location</label>
+            <p>United States</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" data-aos-duration="800">
+            <label>Timeframe</label>
+            <p>January 2025 to Ongoing</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="250" data-aos-offset="0" data-aos-duration="800">
+            <label>Services</label>
+            <p>Lead Generation · Paid Advertising · Funnel Optimization · CRM Automation · Creative Strategy</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END META BAR ─────────────────── -->
+
+    <!-- ─────────────────── QUOTE ─────────────────── -->
+    <div class="container">
+      <div class="cs__quote"
+        data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+        <img
+          src="assets/img/about/Rectangle105.png"
+          alt="Operations Manager, SwiftPOS"
+          class="cs__quote_avatar"
+        />
+        <div>
+          <p style="color:var(--btn-clr); font-weight:700; font-size:18px; margin-bottom:10px;">SwiftPOS</p>
+          <blockquote>
+            "Clavix Digital helped us scale merchant acquisition while lowering our customer
+            acquisition costs. Their understanding of the POS industry and B2B marketing
+            made a huge difference for our growth."
+          </blockquote>
+          <div class="cs__quote_author">
+            <strong>Operations Manager</strong>
+            <span>SwiftPOS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END QUOTE ─────────────────── -->
+
+    <!-- ─────────────────── STATS STRIP ─────────────────── -->
+    <div class="container">
+      <div class="cs__stats"
+        data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">3.8M+</div>
+          <div class="cs__stats_label">Targeted Ad Impressions Generated</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">12K+</div>
+          <div class="cs__stats_label">Qualified Merchant Leads Captured</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">31%</div>
+          <div class="cs__stats_label">Lower Cost Per Lead Achieved</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">42%</div>
+          <div class="cs__stats_label">Increase in Merchant Applications</div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END STATS STRIP ─────────────────── -->
+
+    <!-- ─────────────────── MAIN BODY ─────────────────── -->
+    <div class="container">
+      <div class="row">
+
+        <!-- TOC Sidebar -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="cs__toc"
+            data-aos="fade-right" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+            <h5>Contents</h5>
+            <ul>
+              <li><a href="#the-company"><i class="bi bi-chevron-right"></i> The Company</a></li>
+              <li><a href="#growth-summary"><i class="bi bi-chevron-right"></i> Growth Summary</a></li>
+              <li><a href="#challenges"><i class="bi bi-chevron-right"></i> The Challenges</a></li>
+              <li><a href="#solution"><i class="bi bi-chevron-right"></i> The Solution</a></li>
+              <li><a href="#results"><i class="bi bi-chevron-right"></i> The Results</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Article Body -->
+        <div class="col-lg-9">
+          <div class="cs__body">
+
+            <!-- ── The Company ── -->
+            <h2 id="the-company">The Company</h2>
+            <p>
+              SwiftPOS is a B2B point of sale solutions provider helping restaurants, retail stores,
+              grocery shops, convenience stores, and service businesses process payments efficiently
+              while managing day-to-day operations.
+            </p>
+            <p>
+              The company offers POS hardware, payment processing, transaction management, analytics
+              dashboards, inventory tools, and business management solutions designed for growing
+              businesses.
+            </p>
+            <p>
+              With a strong focus on merchant support and fast onboarding, SwiftPOS aims to simplify
+              payment processing while helping businesses increase operational efficiency.
+            </p>
+
+            <!-- IMAGE – SwiftPOS product/brand overview -->
+            <!-- <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/swiftpos_overview.png"
+                alt="SwiftPOS — B2B Point of Sale solutions for restaurants, retail and service businesses"
+              />
+              <figcaption>SwiftPOS — POS hardware, payment processing &amp; business management solutions for growing merchants</figcaption>
+            </figure> -->
+
+            <!-- ── Growth Summary ── -->
+            <h2 id="growth-summary">Growth Summary</h2>
+            <p>
+              Within the first several months of working together, we helped SwiftPOS significantly
+              increase qualified merchant leads, improve ad performance, and scale its digital
+              acquisition system across multiple high-intent markets.
+            </p>
+            <p>
+              Our strategy focused on combining paid advertising, conversion-focused landing pages,
+              localized campaigns, and optimized lead funnels to generate consistent B2B merchant
+              inquiries.
+            </p>
+            <p>
+              Alongside lead generation, we also improved the brand's creative direction, messaging
+              structure, campaign segmentation, and retargeting systems to maximize conversion
+              efficiency.
+            </p>
+
+            <!-- ── Challenges ── -->
+            <h2 id="challenges">The Challenges</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Merchant acquisition costs were increasing with no clear path to efficiency</li>
+                <li><i class="bi bi-check-circle-fill"></i> Existing campaigns lacked proper audience segmentation across industries</li>
+                <li><i class="bi bi-check-circle-fill"></i> Landing pages were not optimized for B2B conversions</li>
+                <li><i class="bi bi-check-circle-fill"></i> Low lead quality from previous advertising efforts</li>
+                <li><i class="bi bi-check-circle-fill"></i> Limited creative testing and inconsistent ad messaging</li>
+                <li><i class="bi bi-check-circle-fill"></i> Difficulty scaling campaigns across multiple cities and industries</li>
+              </ul>
+            </div>
+            <p>
+              Before partnering with Clavix Digital, SwiftPOS had already experimented with paid
+              advertising and digital campaigns. However, the brand struggled with inconsistent
+              lead quality and inefficient campaign structures.
+            </p>
+            <p>
+              The company needed a scalable acquisition system capable of generating qualified
+              merchant inquiries from business owners actively searching for payment processing
+              and POS solutions.
+            </p>
+            <p>
+              Additionally, the existing campaigns lacked proper creative testing, localized
+              targeting strategies, and conversion-focused messaging tailored specifically for
+              restaurants, retail businesses, and service-based merchants. As competition in
+              the POS and merchant services industry continued increasing, SwiftPOS needed a
+              performance-focused partner capable of building a stronger lead generation
+              infrastructure.
+            </p>
+
+            <!-- IMAGE – Campaign challenges / before state -->
+            <!-- <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/swiftpos_challenges.png"
+                alt="SwiftPOS campaign audit — inefficient ad structure and lead quality issues before Clavix Digital"
+              />
+              <figcaption>Pre-engagement campaign audit — identifying segmentation gaps, creative inconsistencies &amp; low-converting funnels</figcaption>
+            </figure> -->
+
+            <!-- ── Solution ── -->
+            <h2 id="solution">The Solution</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Rebuilt advertising funnels for higher conversion efficiency</li>
+                <li><i class="bi bi-check-circle-fill"></i> Created industry-specific ad creatives and messaging for each merchant segment</li>
+                <li><i class="bi bi-check-circle-fill"></i> Launched localized campaigns targeting high-intent business owners</li>
+                <li><i class="bi bi-check-circle-fill"></i> Improved landing page structure and call-to-action placement</li>
+                <li><i class="bi bi-check-circle-fill"></i> Implemented retargeting systems for abandoned leads</li>
+                <li><i class="bi bi-check-circle-fill"></i> Optimized campaigns continuously using live performance data</li>
+              </ul>
+            </div>
+            <p>
+              Our first priority was restructuring the entire lead generation flow — from ad
+              creative to landing page conversion. We developed multiple ad variations focused
+              on key merchant pain points including high transaction fees, outdated payment
+              systems, slow funding times, and unreliable POS hardware.
+            </p>
+            <p>
+              Next, we launched segmented campaigns targeting restaurant owners, retail
+              businesses, convenience stores, and local merchants across selected cities.
+              Each segment received dedicated messaging and creative assets built around
+              their specific operational challenges and priorities.
+            </p>
+            <p>
+              To improve conversion rates, we optimized the landing page experience with
+              clearer messaging, trust-building sections, simplified forms, and stronger
+              calls-to-action. This ensured that traffic arriving from the ads had a clear
+              and frictionless path to submitting a merchant application.
+            </p>
+
+            <!-- IMAGE – Ad creative & landing page optimization -->
+            <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/swiftpos_funnel.png"
+                alt="SwiftPOS rebuilt ad funnel — from creative to landing page conversion"
+              />
+              <figcaption>Rebuilt acquisition funnel — segmented ad creatives, optimized landing pages &amp; retargeting flows</figcaption>
+            </figure>
+
+            <p>
+              We also introduced retargeting campaigns to re-engage merchants who interacted
+              with the ads or visited the landing pages without completing the application
+              process. Over time, the campaigns evolved into a scalable acquisition system
+              capable of consistently generating qualified B2B leads while maintaining
+              stronger overall efficiency.
+            </p>
+
+            <div class="cs__inline_quote">
+              <p>"Their communication, execution speed, and understanding of merchant acquisition helped us scale much faster than expected."</p>
+              <cite>— Operations Manager · SwiftPOS</cite>
+            </div>
+
+            <!-- ── Results ── -->
+            <h2 id="results">The Results</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> 3.8M+ targeted ad impressions generated across campaigns</li>
+                <li><i class="bi bi-check-circle-fill"></i> 12K+ qualified merchant inquiries captured</li>
+                <li><i class="bi bi-check-circle-fill"></i> 31% reduction in cost per lead</li>
+                <li><i class="bi bi-check-circle-fill"></i> 42% increase in merchant applications</li>
+                <li><i class="bi bi-check-circle-fill"></i> Higher landing page conversion rates across all segments</li>
+                <li><i class="bi bi-check-circle-fill"></i> Improved merchant onboarding pipeline and stronger brand positioning</li>
+              </ul>
+            </div>
+            <p>
+              At the time of writing this case study, SwiftPOS campaigns have generated strong
+              lead flow across multiple markets while consistently improving overall advertising
+              efficiency. The optimized funnel structure, combined with localized targeting and
+              conversion-focused creative strategy, contributed to a substantial increase in
+              qualified merchant applications.
+            </p>
+            <p>
+              Beyond lead volume, the campaigns also improved lead quality by attracting business
+              owners actively searching for payment processing and POS solutions — resulting in
+              a healthier, more efficient merchant onboarding pipeline.
+            </p>
+
+            <!-- IMAGE – Results dashboard / performance metrics -->
+            <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/swiftpos_results.png"
+                alt="SwiftPOS campaign results — ad impressions, merchant leads and cost per lead reduction"
+              />
+              <figcaption>Campaign performance dashboard — lead volume growth, CPL reduction &amp; merchant application increase for SwiftPOS</figcaption>
+            </figure>
+
+            <p>
+              As the partnership continues, the focus remains on expanding into additional
+              markets, scaling high-performing campaigns, and improving overall customer
+              acquisition performance month after month.
+            </p>
+
+            <div class="cs__inline_quote">
+              <p>"Clavix Digital built a reliable growth system for our POS business and continuously improved campaign performance month after month."</p>
+              <cite>— Operations Manager · SwiftPOS</cite>
+            </div>
+
+          </div>
+        </div>
+        <!-- End Article Body -->
+
+      </div>
+    </div>
+    <!-- ─────────────────── END MAIN BODY ─────────────────── -->
+
+    <!-- ─────────────────── MORE CASE STUDIES ─────────────────── -->
+    <section class="testimonial ">
+    </section>
+    <!-- ─────────────────── END MORE CASE STUDIES ─────────────────── -->
+
+    <!-- ─────────────────── FOOTER ─────────────────── -->
+   <footer class="footer">
+      <div class="container">
+
+        <!-- -------Logo and socal icon -->
+        <div class="row footer__lo_co" style="padding-top: 50px;">
+          <div class="col-12">
+            <div class="d-flex justify-content-center">
+              <a href="" class="d-flex align-items-center footer__logo">
+                <img src="assets/img/logo_white.svg" alt="" />
+                <h5>Clavix Digital</h5>
+              </a>
+            </div>
+           
+          </div>
+        </div>
+        <!-- -------Logo and socal icon -->
+        <hr class="footer__border" />
+        <!-- ---- Info -->
+        <div class="row footer__info " >
+          <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+            <div class="footer__info_address">
+              <h3 class="footer__info_group">Address</h3>
+              <p>2096 New Market, New Road North West Bengal, NY, USA</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Our Contact</h3>
+              <ul class="footer__info_contact">
+                <li>
+                  <img src="assets/icons/Frame5.svg" alt="" />
+                  <p>clavixdigital@gmail.com</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame6.svg" alt="" />
+                  <p>+48 93939 0239</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame7.svg" alt="" />
+                  <p>Mon - Fri 10:00 - 18:00</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Quick Links</h3>
+              <ul>
+                <li>
+                  <a href="">Home</a>
+                </li>
+                <li>
+                  <a href="">Our All Services</a>
+                </li>
+                <li>
+                  <a href="">About Clavix Digital</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Help</h3>
+              <ul>
+                <li>
+                  <a href="">Contact Us</a>
+                </li>
+                <li>
+                  <a href="">FAQ's</a>
+                </li>
+                <li>
+                  <a href="">Privacy Pllicy</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- ---- Info -->
+
+        <div class="row footer__copyright">
+          <div class="col-12">
+            <hr class="footer__border" />
+            <p class="text-center">
+              © Copyright 2025 All Rights Reserved by <a href="">Clavix Digital</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- ─────────────────── END FOOTER ─────────────────── -->
+
+    <script src="assets/js/jquery-1.12.4.min.js"></script>
+    <script src="assets/bootstrap/bootstrap.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

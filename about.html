@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Clavix Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    crossorigin="anonymous" />
+  <script src="https://kit.fontawesome.com/1cbbb02fe6.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/css/slick.css" />
+  <link rel="stylesheet" href="assets/css/slick-theme.css" />
+  <link rel="stylesheet" href="assets/css/aos.css" />
+  <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="icon" type="image/png" href="assets/img/logo.svg" />
+
+  <style>
+    /* ── About-page-specific overrides (all colours via main.css variables) ── */
+
+    /* Badge pill */
+    .badge__pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(242, 211, 129, .12);
+      color: var(--btn-clr);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+    }
+
+    /* About Intro section */
+    .about__intro {
+      background-color: var(--body-clr);
+      padding: 100px 0 80px;
+    }
+
+    .about__intro h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      color: var(--grayWhite-clr);
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .about__intro h1 em {
+      font-style: normal;
+      color: var(--btn-clr);
+    }
+
+    .about__intro .lead__text {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--pra-clr);
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+
+    /* Checklist */
+    .check__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .check__list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .95rem;
+      color: var(--pra-clr);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(227, 236, 231, .1);
+    }
+
+    .check__list li:last-child {
+      border-bottom: none;
+    }
+
+    .check__list li i {
+      color: var(--btn-clr);
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    /* Mosaic grid */
+    .hero__mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 12px;
+    }
+
+    .hero__mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .hero__mosaic .tall {
+      grid-row: 1/3;
+      height: 100%;
+    }
+
+    @media(max-width:575px) {
+      .hero__mosaic {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .hero__mosaic .tall {
+        grid-row: auto;
+        height: 220px;
+      }
+
+      .hero__mosaic img {
+        height: 180px;
+      }
+    }
+
+    /* Stats bar */
+    .stats__bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(65, 121, 114, .25);
+      border: 1px solid rgba(227, 236, 231, .1);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 60px;
+    }
+
+    @media(max-width:767px) {
+      .stats__bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stats__bar_item {
+      padding: 36px 20px;
+      text-align: center;
+      border-right: 1px solid rgba(227, 236, 231, .1);
+    }
+
+    .stats__bar_item:last-child {
+      border-right: none;
+    }
+
+    @media(max-width:767px) {
+      .stats__bar_item:nth-child(2) {
+        border-right: none;
+      }
+
+      .stats__bar_item:nth-child(3),
+      .stats__bar_item:nth-child(4) {
+        border-top: 1px solid rgba(227, 236, 231, .1);
+      }
+    }
+
+    .stats__bar_item .num {
+      font-family: 'Kanit', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--btn-clr);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stats__bar_item .lbl {
+      font-size: .72rem;
+      color: var(--pra-clr);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media(max-width:768px) {
+      .stats__bar_item .num {
+        font-size: 1.9rem;
+      }
+    }
+
+    /* Section label */
+    .section__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--btn-clr);
+      margin-bottom: 18px;
+    }
+
+    .section__label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--btn-clr);
+      border-radius: 2px;
+    }
+
+    /* Mission / Vision */
+    .mv__section {
+      background-color: #1f3a34;
+      padding: 100px 0;
+    }
+
+    .mv__card {
+      background: rgba(65, 121, 114, .2);
+      border: 1px solid rgba(227, 236, 231, .1);
+      border-radius: 10px;
+      padding: 44px 36px;
+      height: 100%;
+      transition: border-color .4s, transform .4s;
+    }
+
+    .mv__card:hover {
+      border-color: rgba(242, 211, 129, .4);
+      transform: translateY(-4px);
+    }
+
+    .mv__card .icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(242, 211, 129, .12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--btn-clr);
+      margin-bottom: 22px;
+    }
+
+    .mv__card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--grayWhite-clr);
+      margin-bottom: 14px;
+    }
+
+    .mv__card p {
+      font-size: .95rem;
+      color: var(--pra-clr);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    /* Why Choose Us */
+    .why__section {
+      background-color: var(--body-clr);
+      padding: 100px 0;
+    }
+
+    .why__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+
+    @media(max-width:767px) {
+      .why__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .why__card {
+      background: rgba(65, 121, 114, .18);
+      border: 1px solid rgba(227, 236, 231, .1);
+      border-radius: 10px;
+      padding: 36px 32px;
+      transition: border-color .4s, transform .4s;
+    }
+
+    .why__card:hover {
+      border-color: rgba(242, 211, 129, .35);
+      transform: translateY(-3px);
+    }
+
+    .why__card .num {
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--btn-clr);
+      margin-bottom: 14px;
+    }
+
+    .why__card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--grayWhite-clr);
+      margin-bottom: 10px;
+    }
+
+    .why__card p {
+      font-size: .92rem;
+      color: var(--pra-clr);
+      line-height: 1.72;
+      margin: 0;
+    }
+
+    /* Compare */
+    .compare__section {
+      background-color: #293634;
+      padding: 100px 0;
+    }
+
+    .compare-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 52px;
+    }
+
+    @media(max-width:768px) {
+      .compare-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Override main.css white card styles for dark theme */
+    .compare__section .compare-card {
+      background: rgba(65, 121, 114, .15);
+      border: 1px solid rgba(227, 236, 231, .1);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: none;
+      transition: border-color .3s ease, transform .3s ease;
+    }
+
+    .compare__section .compare-card:hover {
+      border-color: rgba(242, 211, 129, .35);
+      transform: translateY(-4px);
+      box-shadow: none;
+    }
+
+    .compare__section .card-badge {
+      padding: 28px 28px 14px;
+      border-bottom: 1px solid rgba(227, 236, 231, .1);
+    }
+
+    .compare__section .card-badge h3 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .compare__section .agnostic-header h3 {
+      color: rgba(227, 236, 231, .3);
+    }
+
+    .compare__section .clavix-header h3 {
+      color: var(--btn-clr);
+    }
+
+    .compare__section .sub-line {
+      font-size: .8rem;
+      font-weight: 600;
+      border-left: 3px solid;
+      padding-left: .7rem;
+      margin-top: 4px;
+    }
+
+    .compare__section .agnostic-sub {
+      border-color: rgba(227, 236, 231, .15);
+      color: rgba(227, 236, 231, .4);
+    }
+
+    .compare__section .clavix-sub {
+      border-color: var(--btn-clr);
+      color: var(--pra-clr);
+    }
+
+    .compare__section .feature-compare {
+      list-style: none;
+      padding: 24px 28px 28px;
+      margin: 0;
+    }
+
+    .compare__section .feature-compare li {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 20px;
+      font-size: .93rem;
+      line-height: 1.5;
+      color: var(--pra-clr);
+    }
+
+    .compare__section .feature-compare li:last-child {
+      margin-bottom: 0;
+    }
+
+    .compare__section .feature-compare li strong {
+      font-weight: 700;
+      color: var(--grayWhite-clr);
+    }
+
+    .compare__section .marker-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      font-size: .9rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .compare__section .bad-negative {
+      background: rgba(239, 68, 68, .15);
+      color: #f87171;
+    }
+
+    .compare__section .bad-positive {
+      background: rgba(242, 211, 129, .15);
+      color: var(--btn-clr);
+    }
+
+    @media(max-width:768px) {
+      .compare__section .card-badge {
+        padding: 22px 22px 12px;
+      }
+
+      .compare__section .feature-compare {
+        padding: 18px 22px 22px;
+      }
+
+      .compare__section .card-badge h3 {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Process */
+    .process__section {
+      background-color: #1f3a34;
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process__section::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(242, 211, 129, .07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .process__steps {
+      position: relative;
+    }
+
+    .process__steps::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--btn-clr), transparent);
+    }
+
+    .process__step {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      padding: 32px 0;
+      border-bottom: 1px solid rgba(227, 236, 231, .1);
+    }
+
+    .process__step:last-child {
+      border-bottom: none;
+    }
+
+    .process__dot {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      background: rgba(242, 211, 129, .1);
+      border: 1px solid rgba(242, 211, 129, .3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Kanit', sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--btn-clr);
+      position: relative;
+      z-index: 1;
+    }
+
+    .process__body h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--grayWhite-clr);
+      margin-bottom: 8px;
+    }
+
+    .process__body p {
+      font-size: .93rem;
+      color: var(--pra-clr);
+      line-height: 1.72;
+      margin: 0;
+      max-width: 460px;
+    }
+
+    .process__visual {
+      position: sticky;
+      top: 100px;
+      height: 500px;
+      background: #293634;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(227, 236, 231, .1);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .process__visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .3;
+    }
+
+    .process__visual_text {
+      position: relative;
+      z-index: 1;
+      padding: 36px;
+    }
+
+    .process__visual_text .tag {
+      display: inline-block;
+      background: rgba(242, 211, 129, .15);
+      color: var(--btn-clr);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    .process__visual_text h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--grayWhite-clr);
+      margin-bottom: 10px;
+    }
+
+    .process__visual_text p {
+      font-size: .9rem;
+      color: var(--pra-clr);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    @media(max-width:991px) {
+      .process__visual {
+        display: none;
+      }
+    }
+
+    /* CTA */
+    .cta__section {
+      background-color: var(--main-clr);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta__section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(242, 211, 129, .1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta__section .eyebrow {
+      display: inline-block;
+      background: rgba(242, 211, 129, .15);
+      color: var(--btn-clr);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+    }
+
+    .cta__section h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--primary-clr);
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    .cta__section p {
+      font-size: 1.05rem;
+      color: rgba(227, 236, 231, .75);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .cta__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--btn-clr);
+      color: var(--secondary-clr);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 16px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: transform .4s, opacity .4s;
+    }
+
+    .cta__btn:hover {
+      opacity: .9;
+      color: var(--secondary-clr);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive section paddings */
+    @media(max-width:768px) {
+
+      .about__intro,
+      .mv__section,
+      .why__section,
+      .compare__section,
+      .process__section,
+      .cta__section {
+        padding: 72px 0;
+      }
+
+      .mv__card,
+      .why__card {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body class="home1">
+
+  <!-- Header -->
+  <header class="header header__1">
+    <div class="header__top d-lg-block d-none">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center header__top_left">
+            <p class="d-flex align-items-center time"><i class="bi bi-clock"></i><span>&nbsp;Working Hours :</span></p>
+            <p><span>Monday - Friday,</span><span>10am - 05pm</span></p>
+          </div>
+          <div class="d-flex align-items-center header__top_contact">
+            <p class="email">Clavixdigital@gmail.com</p>
+            <ul class="d-flex align-items-center icons">
+              <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
+              <li><a href=""><i class="fa-brands fa-twitter"></i></a></li>
+              <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+              <li><a href=""><i class="fa-brands fa-youtube"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header__bottom">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+          <a href="index.html" class="d-flex align-items-center header__bottom_logo">
+            <img src="assets/img/logo.svg" alt="" />
+            <h5>Clavix Digital</h5>
+          </a>
+          <nav class="header__bottom_navbar">
+            <ul class="d-xl-flex menu__list">
+              <li class="dropdown__container">
+                <div class="d-flex align-items-center gap-1"><a href="index.html">Home</a></div>
+              </li>
+              <li class="dropdown__container">
+                <div class="d-flex align-items-center gap-1"><a href="about.html">About Us</a></div>
+              </li>
+              <li class="dropdown__container">
+                <div class="d-flex align-items-center gap-1"><a href="services.html">Services</a></div>
+              </li>
+              <li class="dropdown__container">
+                <div class="d-flex align-items-center gap-1"><a href="casestudies.html">Case Studies</a></div>
+              </li>
+              <li class="dropdown__container">
+                <div class="d-flex align-items-center gap-1"><a href="contact.html">Contact Us</a></div>
+              </li>
+            </ul>
+          </nav>
+          <div class="d-xl-block d-none">
+            <a href="contact.html" class="common__btn"><span>Get Started Now</span><img
+                src="assets/icons/arrow-up-right.svg" alt="" /></a>
+          </div>
+          <div class="menu__icon d-block d-xl-none"><i class="bi bi-list"></i></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page__header position-relative">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 d-flex justify-content-xl-between justify-content-center align-items-center">
+          <img src="assets/img/pageHeader/Group_78_3.svg" alt="" class="img-fluid left__pei" />
+          <img src="assets/img/pageHeader/Group 727.svg" alt="" class="left__arrow img-fluid" />
+          <div class="text-center" data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+            <h2>About Us</h2>
+            <div class="d-flex justify-content-center gap-2">
+              <a href="index.html">Home</a><span>/</span>
+              <p>About Us</p>
+            </div>
+          </div>
+          <img src="assets/img/pageHeader/Group 726.png" alt="" class="img-fluid right__arrow" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About Intro ── -->
+  <section class="about__intro">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right" data-aos-duration="900" data-aos-offset="0">
+          <span class="badge__pill">Your Trusted Digital Growth Partner</span>
+          <h1>Clavix Digital helps brands <em>grow, scale,</em> and dominate their space.</h1>
+          <p class="lead__text">We combine data, creativity, and strategy to deliver measurable outcomes — not just
+            impressions. From performance marketing to brand positioning, we build systems that drive real business
+            growth.</p>
+          <p class="lead__text">Whether you're launching a new business or expanding your online presence, we provide
+            the expertise and support needed to achieve long-term success.</p>
+          <ul class="check__list mt-4">
+            <li><i class="fa-solid fa-check"></i><span>We Grow Businesses</span></li>
+            <li><i class="fa-solid fa-check"></i><span>We're Digital Growth Experts</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Perfect &amp; Modern Solution</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Quality Marketing, Measurable Results</span></li>
+          </ul>
+          <div class="mt-5 d-flex gap-3 flex-wrap">
+            <a href="contact.html" class="common__btn">
+              <span>Start a Project</span><img src="assets/icons/arrow-up-right.svg" alt="" />
+            </a>
+            <a href="services.html" class="common__btn buttons_outline">
+              <span>Our Services</span><img src="assets/icons/arrow-up-right-yellow.svg" alt="" />
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left" data-aos-duration="900" data-aos-delay="100" data-aos-offset="0">
+          <div class="hero__mosaic">
+            <img src="assets/img/about/about5.png" alt="Clavix team" class="tall" />
+            <img src="assets/img/about/about3.png" alt="Strategy" />
+            <img src="assets/img/about/about4.png" alt="Results" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="150" data-aos-offset="0">
+        <div class="stats__bar">
+          <div class="stats__bar_item">
+            <div class="num">25+</div>
+            <div class="lbl">Industries Served</div>
+          </div>
+          <div class="stats__bar_item">
+            <div class="num">3+</div>
+            <div class="lbl">Years Experience</div>
+          </div>
+          <div class="stats__bar_item">
+            <div class="num">99%</div>
+            <div class="lbl">Client Satisfaction</div>
+          </div>
+          <div class="stats__bar_item">
+            <div class="num">24/7</div>
+            <div class="lbl">Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mission / Vision ── -->
+  <section class="mv__section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up" data-aos-duration="700" data-aos-offset="0">
+        <span class="section__label">Who We Are</span>
+        <h2 class="title" style="font-size:clamp(1.9rem,4vw,2.8rem);max-width:500px;margin:0 auto;">
+          Built on purpose. Driven by results.
+        </h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100" data-aos-offset="0">
+          <div class="mv__card">
+            <div class="icon"><i class="bi bi-bullseye"></i></div>
+            <h3>Our Mission</h3>
+            <p>To help businesses grow through innovative digital solutions, strategic marketing, and creative
+              experiences that drive measurable results and long-term success.</p>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200" data-aos-offset="0">
+          <div class="mv__card">
+            <div class="icon"><i class="bi bi-eye"></i></div>
+            <h3>Our Vision</h3>
+            <p>To be a trusted digital partner for businesses worldwide, delivering impactful solutions that empower
+              brands, strengthen customer connections, and create lasting growth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Choose Us ── -->
+  <section class="why__section">
+    <div class="container">
+      <div class="row align-items-end" data-aos="fade-up" data-aos-duration="700" data-aos-offset="0">
+        <div class="col-lg-8">
+          <span class="section__label">Why Choose Us</span>
+          <h2 class="title" style="font-size:clamp(1.9rem,4vw,2.8rem);margin:0;">Why Businesses Choose Clavix Digital
+          </h2>
+        </div>
+        <div class="col-lg-4 mt-4 mt-lg-0 text-lg-end">
+          <a href="contact.html" class="common__btn"><span>Get Started</span><img src="assets/icons/arrow-up-right.svg"
+              alt="" /></a>
+        </div>
+      </div>
+      <div class="why__grid">
+        <div class="why__card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="100" data-aos-offset="0">
+          <div class="num">01</div>
+          <h4>Results-Driven Approach</h4>
+          <p>Every project is built with clear business goals and measurable outcomes in mind. We don't just deliver
+            work — we deliver growth.</p>
+        </div>
+        <div class="why__card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="200" data-aos-offset="0">
+          <div class="num">02</div>
+          <h4>Expert Team</h4>
+          <p>Our designers, developers, and marketers work together to deliver exceptional results — a unified force
+            behind every campaign.</p>
+        </div>
+        <div class="why__card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="300" data-aos-offset="0">
+          <div class="num">03</div>
+          <h4>Custom Solutions</h4>
+          <p>No generic templates. Every solution is tailored specifically to your business needs, audience, and
+            competitive landscape.</p>
+        </div>
+        <div class="why__card" data-aos="fade-up" data-aos-duration="700" data-aos-delay="400" data-aos-offset="0">
+          <div class="num">04</div>
+          <h4>Ongoing Support</h4>
+          <p>We stay with you after launch — continuously optimizing for long-term, compounding digital growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Compare Section ── -->
+  <section class="compare__section">
+    <div class="container">
+      <div class="row align-items-end" data-aos="fade-up" data-aos-duration="700" data-aos-offset="0">
+        <div class="col-lg-9">
+          <span class="section__label">The Difference</span>
+          <h2 class="title" style="font-size:clamp(1.9rem,4vw,2.8rem);margin:0;">
+            We build digital ecosystems, not just campaigns.
+          </h2>
+        </div>
+      </div>
+      <div class="compare-two-col" data-aos="fade-up" data-aos-delay="150" data-aos-offset="0" data-aos-duration="800">
+        <div class="compare-card">
+          <div class="card-badge agnostic-header">
+            <h3>Most Agencies</h3>
+            <div class="sub-line agnostic-sub">"All-in-one" but no real expertise</div>
+          </div>
+          <ul class="feature-compare">
+            <li><span class="marker-icon bad-negative">&#x2717;</span><span><strong>No clear digital marketing
+                  strategy</strong><br />Generic approach without understanding your business goals.</span></li>
+            <li><span class="marker-icon bad-negative">&#x2717;</span><span><strong>Weak PPC campaign
+                  management</strong><br />Ad spend wasted on poor targeting and testing.</span></li>
+            <li><span class="marker-icon bad-negative">&#x2717;</span><span><strong>Basic social media
+                  management</strong><br />Posting content without a real growth or engagement plan.</span></li>
+            <li><span class="marker-icon bad-negative">&#x2717;</span><span><strong>Random Meta &amp; Facebook
+                  ads</strong><br />No structured funnel or conversion-focused strategy.</span></li>
+            <li><span class="marker-icon bad-negative">&#x2717;</span><span><strong>Short-term focus, low
+                  transparency</strong><br />Quick wins, long-term losses with unclear reporting.</span></li>
+          </ul>
+        </div>
+        <div class="compare-card">
+          <div class="card-badge clavix-header">
+            <h3>Clavix Digital</h3>
+            <div class="sub-line clavix-sub">Focused strategy. Real results.</div>
+          </div>
+          <ul class="feature-compare">
+            <li><span class="marker-icon bad-positive">&#x2713;</span><span><strong>Data-driven digital marketing
+                  strategy</strong><br />Built around your business goals and audience insights.</span></li>
+            <li><span class="marker-icon bad-positive">&#x2713;</span><span><strong>High-performance PPC
+                  campaigns</strong><br />Optimized ads focused on ROI and conversions.</span></li>
+            <li><span class="marker-icon bad-positive">&#x2713;</span><span><strong>Strategic social media
+                  management</strong><br />Content and campaigns designed for real growth.</span></li>
+            <li><span class="marker-icon bad-positive">&#x2713;</span><span><strong>Advanced Meta &amp; Facebook ads
+                  strategy</strong><br />Conversion-focused funnels with precise targeting.</span></li>
+            <li><span class="marker-icon bad-positive">&#x2713;</span><span><strong>Long-term growth with full
+                  transparency</strong><br />Clear reporting, scalable results, no hidden tactics.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Process ── -->
+  <section class="process__section">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-7">
+          <div data-aos="fade-right" data-aos-duration="800" data-aos-offset="0">
+            <span class="section__label">How We Work</span>
+            <h2 class="title" style="font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:48px;">Our Proven Process</h2>
+          </div>
+          <div class="process__steps">
+            <div class="process__step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100"
+              data-aos-offset="0">
+              <div class="process__dot">01</div>
+              <div class="process__body">
+                <h4>Strategy &amp; Discovery</h4>
+                <p>We take the time to understand your business, goals, audience, and challenges to build a strong
+                  foundation for success.</p>
+              </div>
+            </div>
+            <div class="process__step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200"
+              data-aos-offset="0">
+              <div class="process__dot">02</div>
+              <div class="process__body">
+                <h4>Planning</h4>
+                <p>We develop a tailored strategy and roadmap aligned with your objectives — clear milestones, no
+                  guesswork.</p>
+              </div>
+            </div>
+            <div class="process__step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300"
+              data-aos-offset="0">
+              <div class="process__dot">03</div>
+              <div class="process__body">
+                <h4>Execution</h4>
+                <p>Our team brings the plan to life with precision, creativity, and attention to detail across every
+                  channel.</p>
+              </div>
+            </div>
+            <div class="process__step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400"
+              data-aos-offset="0">
+              <div class="process__dot">04</div>
+              <div class="process__body">
+                <h4>Growth &amp; Optimization</h4>
+                <p>We continuously monitor, refine, and optimize to maximize performance and ensure long-term growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-duration="900" data-aos-offset="0" >
+          <div class="process__visual">
+            <img src="assets/img/about/about2.png" alt="" />
+            <div class="process__visual_text">
+              <span class="tag">Our Process</span>
+              <h3>Strategy that scales.</h3>
+              <p>From first brief to lasting growth — every step is deliberate, transparent, and built around your
+                goals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonial ── -->
+  <section class="testimonial__new py__130" style="background-color:#293634;overflow:hidden;">
+    <div class="container">
+
+      <div
+        style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:56px;">
+        <div>
+          <span class="section__label">Client Testimonials</span>
+          <h2 class="title" style="font-size:clamp(1.9rem,3.5vw,2.6rem);max-width:480px;margin:0;">
+            What our clients say about <em style="font-style:normal;color:#f2d381;">Clavix Digital</em>
+          </h2>
+        </div>
+        <div style="display:flex;gap:10px;flex-shrink:0;">
+          <button id="tst-prev" aria-label="Previous slide"
+            style="width:46px;height:46px;border-radius:50%;border:1px solid rgba(227,236,231,.25);background:transparent;color:#e3ece7;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .3s;">&#8592;</button>
+          <button id="tst-next" aria-label="Next slide"
+            style="width:46px;height:46px;border-radius:50%;border:1px solid rgba(227,236,231,.25);background:transparent;color:#e3ece7;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all .3s;">&#8594;</button>
+        </div>
+      </div>
+
+      <div style="overflow:hidden; width:100%;">
+        <div id="tstTrack" style="display:flex;gap:24px;transition:transform .5s cubic-bezier(.4,0,.2,1);">
+
+          <div class="tst__card">
+            <div style="display:flex;gap:4px;margin-bottom:20px;">
+              <i class="bi bi-star-fill" style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i>
+            </div>
+            <p style="font-size:.95rem;line-height:1.75;color:rgba(227,236,231,.75);margin-bottom:28px;">&ldquo;Clavix
+              Digital helped us build a scalable content engine that delivered results far beyond our expectations.
+              Within months, we saw a significant increase in qualified traffic, stronger search visibility, and a
+              steady flow of inbound leads without expanding our team.&rdquo;</p>
+            <div
+              style="display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid rgba(227,236,231,.1);">
+              <div class="tst__avatar">
+                <img src="assets/img/testimonail/NickDimitriou.png" alt="Nick Dimitriou"
+                  onerror="this.style.display='none'; this.parentElement.textContent='ND';">
+              </div>
+              <div>
+                <p
+                  style="font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;color:#e3ece7;margin-bottom:2px;line-height:1.2;">
+                  Nick Dimitriou</p>
+                <small style="font-size:.8rem;color:rgba(227,236,231,.5);">Head of Growth, Mailvance</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tst__card">
+            <div style="display:flex;gap:4px;margin-bottom:20px;">
+              <i class="bi bi-star-fill" style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i>
+            </div>
+            <p style="font-size:.95rem;line-height:1.75;color:rgba(227,236,231,.75);margin-bottom:28px;">&ldquo;Clavix
+              Digital played a key role in helping us strengthen our market position through a focused content and
+              acquisition strategy. Their approach brought clarity to our messaging and helped establish MarkUp as a
+              trusted leader within our category.&rdquo;</p>
+            <div
+              style="display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid rgba(227,236,231,.1);">
+              <div class="tst__avatar">
+                <img src="assets/img/testimonail/TamaraCeman.png" alt="Tamara Ceman"
+                  onerror="this.style.display='none'; this.parentElement.textContent='ND';">
+              </div>
+              <div>
+                <p
+                  style="font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;color:#e3ece7;margin-bottom:2px;line-height:1.2;">
+                  Tamara Ceman</p>
+                <small style="font-size:.8rem;color:rgba(227,236,231,.5);">Director of Product-led Marketing,
+                  MarkUp</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tst__card">
+            <div style="display:flex;gap:4px;margin-bottom:20px;">
+              <i class="bi bi-star-fill" style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i>
+            </div>
+            <p style="font-size:.95rem;line-height:1.75;color:rgba(227,236,231,.75);margin-bottom:28px;">&ldquo;Clavix
+              Digital helped us build a content process that was both scalable and performance-driven. Their strategic
+              approach improved our visibility across search channels, resulting in millions of impressions and a
+              stronger connection with our target audience.&rdquo;</p>
+            <div
+              style="display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid rgba(227,236,231,.1);">
+              <div class="tst__avatar">
+                <img src="assets/img/testimonail/JiteshPatil.png" alt="Jitesh Patil"
+                  onerror="this.style.display='none'; this.parentElement.textContent='ND';">
+              </div>
+              <div>
+                <p
+                  style="font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;color:#e3ece7;margin-bottom:2px;line-height:1.2;">
+                  Jitesh Patil</p>
+                <small style="font-size:.8rem;color:rgba(227,236,231,.5);">SEO &amp; Content Specialist, Toggl</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tst__card">
+            <div style="display:flex;gap:4px;margin-bottom:20px;">
+              <i class="bi bi-star-fill" style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i>
+            </div>
+            <p style="font-size:.95rem;line-height:1.75;color:rgba(227,236,231,.75);margin-bottom:28px;">&ldquo;Clavix
+              Digital helped us transform organic search into our most reliable source of qualified leads. Their
+              strategic approach to SEO and content not only increased visibility but consistently brought in
+              high-intent prospects that contributed directly to business growth.&rdquo;</p>
+            <div
+              style="display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid rgba(227,236,231,.1);">
+              <div class="tst__avatar">
+                <img src="assets/img/testimonail/MarkJackson.png" alt="Mark Jackson"
+                  onerror="this.style.display='none'; this.parentElement.textContent='ND';">
+              </div>
+              <div>
+                <p
+                  style="font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;color:#e3ece7;margin-bottom:2px;line-height:1.2;">
+                  Mark Jackson</p>
+                <small style="font-size:.8rem;color:rgba(227,236,231,.5);">President, MerchDrop</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tst__card">
+            <div style="display:flex;gap:4px;margin-bottom:20px;">
+              <i class="bi bi-star-fill" style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i><i class="bi bi-star-fill"
+                style="color:#f2d381;font-size:13px;"></i>
+            </div>
+            <p style="font-size:.95rem;line-height:1.75;color:rgba(227,236,231,.75);margin-bottom:28px;">&ldquo;Clavix
+              Digital delivered exceptional results while making the entire process seamless. Their SEO and content
+              strategy helped us achieve substantial organic growth in a relatively short period, consistently exceeding
+              expectations with professionalism and commitment to results.&rdquo;</p>
+            <div
+              style="display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid rgba(227,236,231,.1);">
+              <div class="tst__avatar">
+                <img src="assets/img/testimonail/NickMalekos.png" alt="Nick Malekos"
+                  onerror="this.style.display='none'; this.parentElement.textContent='ND';">
+              </div>
+              <div>
+                <p
+                  style="font-family:'Kanit',sans-serif;font-size:1rem;font-weight:600;color:#e3ece7;margin-bottom:2px;line-height:1.2;">
+                  Nick Malekos</p>
+                <small style="font-size:.8rem;color:rgba(227,236,231,.5);">Senior Marketer, LearnWorlds</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="tstDots" style="display:flex;gap:8px;justify-content:center;margin-top:36px;"></div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta__section">
+    <div class="container position-relative">
+      <div data-aos="zoom-in" data-aos-duration="800" data-aos-offset="0">
+        <span class="eyebrow">Ready to Grow?</span>
+        <h2>Ready to Grow Your<br />Business Online?</h2>
+        <p>Partner with Clavix Digital and turn your ideas into impactful digital solutions. From marketing and branding
+          to automation and growth strategies, we're here to help your business reach its full potential.</p>
+        <a href="contact.html" class="cta__btn">
+          Start Your Project &nbsp;<i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+ <footer class="footer">
+      <div class="container">
+        <!-- -------Logo and socal icon -->
+        <div class="row footer__lo_co" style="padding-top: 50px;">
+          <div class="col-12">
+            <div class="d-flex justify-content-center">
+              <a href="" class="d-flex align-items-center footer__logo">
+                <img src="assets/img/logo_white.svg" alt="" />
+                <h5>Clavix Digital</h5>
+              </a>
+            </div>
+           
+          </div>
+        </div>
+        <!-- -------Logo and socal icon -->
+        <hr class="footer__border" />
+        <!-- ---- Info -->
+        <div class="row footer__info " >
+          <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+            <div class="footer__info_address">
+              <h3 class="footer__info_group">Address</h3>
+              <p>2096 New Market, New Road North West Bengal, NY, USA</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Our Contact</h3>
+              <ul class="footer__info_contact">
+                <li>
+                  <img src="assets/icons/Frame5.svg" alt="" />
+                  <p>clavixdigital@gmail.com</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame6.svg" alt="" />
+                  <p>+48 93939 0239</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame7.svg" alt="" />
+                  <p>Mon - Fri 10:00 - 18:00</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Quick Links</h3>
+              <ul>
+                <li>
+                  <a href="">Home</a>
+                </li>
+                <li>
+                  <a href="">Our All Services</a>
+                </li>
+                <li>
+                  <a href="">About Clavix Digital</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Help</h3>
+              <ul>
+                <li>
+                  <a href="">Contact Us</a>
+                </li>
+                <li>
+                  <a href="">FAQ's</a>
+                </li>
+                <li>
+                  <a href="">Privacy Pllicy</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- ---- Info -->
+
+        <div class="row footer__copyright">
+          <div class="col-12">
+            <hr class="footer__border" />
+            <p class="text-center">
+              © Copyright 2025 All Rights Reserved by <a href="">Clavix Digital</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  <script src="assets/js/jquery-1.12.4.min.js"></script>
+  <script src="assets/bootstrap/bootstrap.min.js"></script>
+  <script src="assets/js/slick.min.js"></script>
+  <script src="assets/js/aos.js"></script>
+  <script src="https://kit.fontawesome.com/1cbbb02fe6.js" crossorigin="anonymous"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var track = document.getElementById('tstTrack');
+      var dotsWrap = document.getElementById('tstDots');
+      if (!track || !dotsWrap) return;
+      var cards = track.querySelectorAll('.tst__card');
+      var total = cards.length;
+      var perView = window.innerWidth <= 767 ? 1 : 2;
+      var current = 0;
+      var steps = total - perView;
+
+      function buildDots() {
+        dotsWrap.innerHTML = '';
+        for (var i = 0; i <= steps; i++) {
+          var d = document.createElement('div');
+          d.className = 'tst-dot' + (i === 0 ? ' active' : '');
+          (function (idx) { d.addEventListener('click', function () { go(idx); }); })(i);
+          dotsWrap.appendChild(d);
+        }
+      }
+
+      function updateDots() {
+        dotsWrap.querySelectorAll('.tst-dot').forEach(function (d, i) {
+          d.className = 'tst-dot' + (i === current ? ' active' : '');
+        });
+      }
+
+      function go(idx) {
+        current = Math.max(0, Math.min(idx, steps));
+        var cardW = cards[0].offsetWidth + 24;
+        track.style.transform = 'translateX(-' + (current * cardW) + 'px)';
+        updateDots();
+      }
+
+      document.getElementById('tst-prev').addEventListener('click', function () { go(current - 1); });
+      document.getElementById('tst-next').addEventListener('click', function () { go(current + 1); });
+
+      buildDots();
+
+      var auto = setInterval(function () { go(current >= steps ? 0 : current + 1); }, 4000);
+      track.addEventListener('mouseenter', function () { clearInterval(auto); });
+      track.addEventListener('mouseleave', function () { auto = setInterval(function () { go(current >= steps ? 0 : current + 1); }, 4000); });
+
+      window.addEventListener('resize', function () {
+        perView = window.innerWidth <= 767 ? 1 : 2;
+        steps = total - perView;
+        current = 0;
+        track.style.transform = 'translateX(0)';
+        buildDots();
+      });
+    })();
+  </script>
+</body>
+
+</html>

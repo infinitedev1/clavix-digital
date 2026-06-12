@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Respona Case Study – Clavix Digital</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" crossorigin="anonymous" />
+    <script src="https://kit.fontawesome.com/1cbbb02fe6.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/slick.css" />
+    <link rel="stylesheet" href="assets/css/slick-theme.css" />
+    <link rel="stylesheet" href="assets/css/aos.css" />
+    <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="icon" type="image/png" href="assets/img/logo.svg" />
+
+    <style>
+      /* ── Case Study Detail Page Styles ── */
+      .cs__hero {
+        background-color: var(--body-clr);
+        padding: 80px 0 60px;
+      }
+      .cs__hero_tag {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--btn-clr);
+        margin-bottom: 20px;
+      }
+      .cs__hero h1 {
+        color: var(--grayWhite-clr);
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 58px;
+        max-width: 820px;
+      }
+      @media (max-width: 991px) {
+        .cs__hero h1 { font-size: 36px; line-height: 44px; }
+      }
+      @media (max-width: 576px) {
+        .cs__hero h1 { font-size: 28px; line-height: 36px; }
+      }
+
+      /* Meta bar */
+      .cs__meta {
+        background-color: #1a2e2c;
+        border-top: 1px solid rgba(227,236,231,0.1);
+        border-bottom: 1px solid rgba(227,236,231,0.1);
+        padding: 28px 0;
+      }
+      .cs__meta_item label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--btn-clr);
+        margin-bottom: 6px;
+      }
+      .cs__meta_item p {
+        color: var(--grayWhite-clr);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      @media (max-width: 768px) {
+        .cs__meta_item { margin-bottom: 20px; }
+      }
+
+      /* Quote box */
+      .cs__quote {
+        background-color: var(--main-clr);
+        border-radius: 14px;
+        padding: 36px 40px;
+        margin: 50px 0 0;
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      @media (max-width: 768px) {
+        .cs__quote { flex-direction: column; padding: 28px 24px; gap: 16px; }
+      }
+      .cs__quote_avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 3px solid var(--btn-clr);
+      }
+      .cs__quote blockquote {
+        color: var(--grayWhite-clr);
+        font-size: 16px;
+        line-height: 26px;
+        font-style: italic;
+        margin: 0 0 14px;
+      }
+      .cs__quote_author strong {
+        display: block;
+        color: var(--btn-clr);
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .cs__quote_author span {
+        color: rgba(227,236,231,0.7);
+        font-size: 13px;
+      }
+
+      /* Stats strip */
+      .cs__stats {
+        background-color: #588983;
+        border-radius: 14px;
+        padding: 50px 60px;
+        margin: 60px 0;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+      @media (max-width: 768px) {
+        .cs__stats { padding: 36px 28px; }
+      }
+      .cs__stats_item { flex: 1; min-width: 140px; }
+      .cs__stats_num {
+        font-family: "Kanit", sans-serif;
+        font-size: 52px;
+        font-weight: 700;
+        color: var(--btn-clr);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+      @media (max-width: 768px) {
+        .cs__stats_num { font-size: 38px; }
+      }
+      .cs__stats_label {
+        color: var(--grayWhite-clr);
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 500;
+      }
+
+      /* Body layout */
+      .cs__body {
+        padding: 70px 0 100px;
+      }
+      .cs__body h2 {
+        font-family: "Kanit", sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--secondary-clr);
+        margin-top: 60px;
+        margin-bottom: 20px;
+        padding-top: 24px;
+        border-top: 2px solid #e3ece7;
+      }
+      .cs__body h2:first-child {
+        margin-top: 0;
+        border-top: none;
+        padding-top: 0;
+      }
+      @media (max-width: 768px) {
+        .cs__body h2 { font-size: 26px; }
+      }
+      .cs__body p {
+        color: #6e6f75;
+        font-size: 16px;
+        line-height: 28px;
+        margin-bottom: 18px;
+      }
+
+      /* Highlights box */
+      .cs__highlights {
+        background-color: #f0f5f2;
+        border-left: 4px solid var(--main-clr);
+        border-radius: 0 10px 10px 0;
+        padding: 24px 28px;
+        margin: 24px 0 30px;
+      }
+      .cs__highlights h4 {
+        font-family: "Kanit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--main-clr);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .cs__highlights ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .cs__highlights ul li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: var(--secondary-clr);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 24px;
+        margin-bottom: 10px;
+      }
+      .cs__highlights ul li:last-child { margin-bottom: 0; }
+      .cs__highlights ul li i {
+        color: var(--main-clr);
+        font-size: 14px;
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      /* Content Images */
+      .cs__img_block {
+        margin: 32px 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+        border: 1px solid #e3ece7;
+        background: #f8faf9;
+      }
+      .cs__img_block img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+      }
+      .cs__img_block figcaption {
+        background-color: #f0f5f2;
+        border-top: 1px solid #e3ece7;
+        padding: 12px 20px;
+        font-size: 13px;
+        color: #6e6f75;
+        font-style: italic;
+        text-align: center;
+      }
+
+      /* Inline quote */
+      .cs__inline_quote {
+        background-color: var(--body-clr);
+        border-radius: 10px;
+        padding: 28px 32px;
+        margin: 28px 0;
+        border-left: 4px solid var(--btn-clr);
+      }
+      .cs__inline_quote p {
+        color: var(--grayWhite-clr) !important;
+        font-size: 16px;
+        font-style: italic;
+        margin: 0;
+      }
+      .cs__inline_quote cite {
+        display: block;
+        color: var(--btn-clr);
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 10px;
+        font-style: normal;
+      }
+
+      /* Sticky TOC */
+      .cs__toc {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+        margin-bottom: 40px;
+        position: sticky;
+        top: 20px;
+      }
+      .cs__toc h5 {
+        font-family: "Kanit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--secondary-clr);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .cs__toc ul { list-style: none; padding: 0; margin: 0; }
+      .cs__toc ul li { margin-bottom: 10px; }
+      .cs__toc ul li a {
+        color: #6e6f75;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cs__toc ul li a:hover { color: var(--main-clr); }
+      .cs__toc ul li a i { font-size: 11px; color: var(--btn-clr); }
+
+      /* More Case Studies */
+      .cs__more {
+        background-color: var(--body-clr);
+        padding: 80px 0;
+      }
+      .cs__more h2 {
+        font-family: "Kanit", sans-serif;
+        color: var(--grayWhite-clr);
+        font-size: 38px;
+        font-weight: 700;
+        margin-bottom: 50px;
+        text-align: center;
+      }
+      @media (max-width: 768px) {
+        .cs__more h2 { font-size: 28px; margin-bottom: 36px; }
+      }
+      .cs__more_card {
+        background-color: #1a2e2c;
+        border-radius: 14px;
+        padding: 30px;
+        height: 100%;
+        transition: all 0.4s;
+        border: 1px solid rgba(227,236,231,0.08);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cs__more_card:hover {
+        background-color: #243d3b;
+        border-color: var(--btn-clr);
+        transform: translateY(-4px);
+      }
+      .cs__more_card h4 {
+        color: var(--grayWhite-clr);
+        font-family: "Kanit", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 26px;
+        margin-bottom: 16px;
+        transition: all 0.3s;
+      }
+      .cs__more_card:hover h4 { color: var(--btn-clr); }
+      .cs__more_card_meta {
+        font-size: 13px;
+        color: rgba(227,236,231,0.6);
+        margin-bottom: 12px;
+        display: block;
+      }
+      .cs__more_card_tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .cs__more_card_tags span {
+        background-color: rgba(65,121,114,0.3);
+        color: var(--btn-clr);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+
+      /* CTA */
+      .cs__cta {
+        background-color: var(--main-clr);
+        padding: 80px 0;
+        text-align: center;
+      }
+      .cs__cta h2 {
+        font-family: "Kanit", sans-serif;
+        color: var(--grayWhite-clr);
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 52px;
+      }
+      @media (max-width: 768px) {
+        .cs__cta h2 { font-size: 30px; line-height: 40px; }
+      }
+      .cs__cta .common__btn {
+        background-color: var(--btn-clr);
+        color: var(--secondary-clr);
+        border-color: var(--btn-clr);
+        font-size: 16px;
+        padding: 18px 40px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ─────────────────── HEADER ─────────────────── -->
+    <header class="header">
+      <div class="header__top d-lg-block d-none">
+        <div class="container">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center header__top_left">
+              <p class="d-flex align-items-center time">
+                <i class="bi bi-clock"></i>
+                <span>&nbsp; Working Hours :</span>
+              </p>
+              <p><span>Monday - Friday,</span> <span>10am - 05pm</span></p>
+            </div>
+            <div class="d-flex align-items-center header__top_contact">
+              <p class="email">Clavixdigital@gmail.com</p>
+              <ul class="d-flex align-items-center icons">
+                <li><a href=""><i class="fa-brands fa-facebook-f"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-twitter"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href=""><i class="fa-brands fa-youtube"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="header__bottom">
+        <div class="container">
+          <div class="d-flex align-items-center justify-content-between">
+            <a href="index.html" class="d-flex align-items-center header__bottom_logo">
+              <img src="assets/img/logo.svg" alt="" />
+              <h5>Clavix Digital</h5>
+            </a>
+            <nav class="header__bottom_navbar">
+              <ul class="d-xl-flex menu__list">
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="index.html">Home</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="about.html">About Us</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="services.html">Services</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="casestudies.html">Case Studies</a>
+                  </div>
+                </li>
+                <li class="dropdown__container">
+                  <div class="d-flex justify-content-between align-items-center gap-1">
+                    <a href="contact.html">Contact Us</a>
+                  </div>
+                </li>
+              </ul>
+            </nav>
+            <div class="d-xl-block d-none">
+              <a href="contact.html" class="common__btn">
+                <span>Get Started Now</span>
+                <img src="assets/icons/arrow-up-right.svg" alt="" />
+              </a>
+            </div>
+            <div class="menu__icon d-block d-xl-none">
+              <i class="bi bi-list"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ─────────────────── END HEADER ─────────────────── -->
+
+    <!-- ─────────────────── HERO ─────────────────── -->
+    <section class="cs__hero">
+      <div class="container">
+        <span class="cs__hero_tag">Case Study</span>
+        <h1
+          data-aos="fade-up"
+          data-aos-delay="100"
+          data-aos-offset="0"
+          data-aos-duration="1000"
+        >
+          Helping a B2B SaaS Get From 0 to 100K Monthly Organic Visits
+        </h1>
+      </div>
+    </section>
+    <!-- ─────────────────── END HERO ─────────────────── -->
+
+    <!-- ─────────────────── META BAR ─────────────────── -->
+    <div class="cs__meta">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+            <label>Industry</label>
+            <p>Email Outreach & Link Building SaaS</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="150" data-aos-offset="0" data-aos-duration="800">
+            <label>Location</label>
+            <p>USA</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="200" data-aos-offset="0" data-aos-duration="800">
+            <label>Timeframe</label>
+            <p>January 1st, 2020 to March 1st, 2022</p>
+          </div>
+          <div class="col-md-3 col-6 cs__meta_item"
+            data-aos="fade-up" data-aos-delay="250" data-aos-offset="0" data-aos-duration="800">
+            <label>Services</label>
+            <p>Content Creation · Content Marketing Strategy · SEO Services</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END META BAR ─────────────────── -->
+
+    <!-- ─────────────────── QUOTE ─────────────────── -->
+    <div class="container">
+      <div class="cs__quote"
+        data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+        <img
+          src="assets/img/about/Rectangle105.png"
+          alt="Respona Client"
+          class="cs__quote_avatar"
+        />
+        <div>
+          <p style="color:var(--btn-clr); font-weight:700; font-size:18px; margin-bottom:10px;">Respona</p>
+          <blockquote>
+            "I don't think I could have asked for a better agency to work with.
+            The partnership's outcomes have been phenomenal; Respona is now
+            close to 100K in monthly organic traffic."
+          </blockquote>
+          <div class="cs__quote_author">
+            <strong>Vlad Orlov</strong>
+            <span>Brand Partnerships, Respona</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END QUOTE ─────────────────── -->
+
+    <!-- ─────────────────── STATS STRIP ─────────────────── -->
+    <div class="container">
+      <div class="cs__stats"
+        data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="1000">
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">100K</div>
+          <div class="cs__stats_label">Monthly Organic Visits</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">919%</div>
+          <div class="cs__stats_label">Keyword Growth in 9 Months</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">26mo</div>
+          <div class="cs__stats_label">From 0 to Full Organic Channel</div>
+        </div>
+        <div class="cs__stats_item">
+          <div class="cs__stats_num">#1</div>
+          <div class="cs__stats_label">Organic Search as Revenue Channel</div>
+        </div>
+      </div>
+    </div>
+    <!-- ─────────────────── END STATS STRIP ─────────────────── -->
+
+    <!-- ─────────────────── MAIN BODY ─────────────────── -->
+    <div class="container">
+      <div class="row">
+
+        <!-- TOC Sidebar - Desktop only -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="cs__toc"
+            data-aos="fade-right" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+            <h5>Contents</h5>
+            <ul>
+              <li><a href="#the-company"><i class="bi bi-chevron-right"></i> The Company</a></li>
+              <li><a href="#growth-summary"><i class="bi bi-chevron-right"></i> Growth Summary</a></li>
+              <li><a href="#challenges"><i class="bi bi-chevron-right"></i> The Challenges</a></li>
+              <li><a href="#solution"><i class="bi bi-chevron-right"></i> The Solution</a></li>
+              <li><a href="#results"><i class="bi bi-chevron-right"></i> The Results</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Article Body -->
+        <div class="col-lg-9">
+          <div class="cs__body">
+
+            <!-- ── The Company ── -->
+            <h2 id="the-company">The Company</h2>
+            <p>
+              Respona is one of the leading email outreach software platforms
+              for link building and digital PR. It helps marketing teams
+              automate their outreach process, build high-quality backlinks,
+              and increase brand visibility across authoritative publications.
+            </p>
+            <p>
+              With a powerful combination of prospecting, personalization, and
+              outreach automation, Respona enables B2B SaaS companies to scale
+              their link-building efforts without sacrificing quality or
+              relevance. The platform serves companies across the US and
+              globally, making it a go-to tool for growth-focused marketing
+              teams.
+            </p>
+
+            <!-- ── Growth Summary ── -->
+            <h2 id="growth-summary">Growth Summary</h2>
+            <p>
+              Within 26 months, we helped Respona grow from 0 to 100K monthly
+              organic visits — building a full content and SEO engine from the
+              ground up. We achieved this through a combination of content
+              strategy, content creation, and SEO services.
+            </p>
+            <p>
+              The engagement started with zero organic presence and grew into
+              Respona's #1 customer acquisition channel. We published long-form,
+              comprehensive blog content consistently, and within the first 9
+              months alone, Respona saw a 919.8% growth in keyword rankings —
+              a signal of how quickly the strategy took hold.
+            </p>
+
+            <!-- ── Challenges ── -->
+            <h2 id="challenges">The Challenges</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Zero organic traffic and zero keyword visibility at the start of engagement</li>
+                <li><i class="bi bi-check-circle-fill"></i> No content creation process or editorial workflow in place</li>
+                <li><i class="bi bi-check-circle-fill"></i> Highly competitive niche — link building & outreach tools saturated with established players</li>
+                <li><i class="bi bi-check-circle-fill"></i> Needed a partner to build the content engine from scratch and own the execution</li>
+                <li><i class="bi bi-check-circle-fill"></i> Required both strategic direction and consistent high-volume content production</li>
+              </ul>
+            </div>
+            <p>
+              When Respona first came to us, the website had virtually no organic
+              presence. The product was strong, but the content and SEO
+              infrastructure needed to generate organic demand simply did not
+              exist. There were no editorial guidelines, no content calendar,
+              and no keyword strategy.
+            </p>
+            <p>
+              The niche itself was competitive. Link building and email outreach
+              software is a space where established players like Ahrefs, Semrush,
+              and Hunter.io dominate many high-intent keywords. Breaking through
+              required a precise content strategy, not just volume.
+            </p>
+            <p>
+              Respona needed a partner who could come in, define the strategy,
+              own the execution, and consistently deliver high-quality content
+              that would rank and convert.
+            </p>
+
+            <!-- ── Solution ── -->
+            <h2 id="solution">The Solution</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Conducted deep keyword research and built a full content strategy from scratch</li>
+                <li><i class="bi bi-check-circle-fill"></i> Mapped keywords to funnel stages and created an Opportunity Score for prioritization</li>
+                <li><i class="bi bi-check-circle-fill"></i> Produced long-form, comprehensive blog content consistently over 26 months</li>
+                <li><i class="bi bi-check-circle-fill"></i> Established editorial guidelines, SOPs, and workflows for scalable content production</li>
+                <li><i class="bi bi-check-circle-fill"></i> Continuously identified new topical opportunities and adapted strategy as the site scaled</li>
+              </ul>
+            </div>
+            <p>
+              We began by conducting thorough keyword research to identify all
+              the topical areas Respona needed to cover in order to build
+              authority in its niche. Every keyword was scored using our
+              Opportunity Score framework, which factors in search volume,
+              keyword difficulty, and business relevance — ensuring we focused
+              effort where it mattered most.
+            </p>
+
+            <!-- IMAGE 1 — Keyword strategy / content calendar screenshot -->
+            <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/respona-strategy.png"
+                alt="Clavix Digital keyword opportunity scoring and content strategy for Respona"
+              />
+              <figcaption>Keyword opportunity scoring framework & content strategy — Respona</figcaption>
+            </figure>
+
+            <p>
+              From there, we built a content calendar and began producing
+              long-form, comprehensive blog posts targeting high-intent keywords
+              across different stages of the funnel. We didn't just create
+              content — we established the entire editorial process, including
+              guidelines, checklists, and SOPs that made the production pipeline
+              efficient and scalable.
+            </p>
+            <p>
+              As the site gained traction, we continued identifying new
+              opportunities, adjusting strategy based on performance data, and
+              ensuring that every piece published was aligned with both search
+              intent and Respona's business goals.
+            </p>
+
+            <div class="cs__inline_quote">
+              <p>"I would say the best things are how organized things are — organized folders, nice layouts for the documents — and also how accommodating the team is when we need to make changes to our strategy."</p>
+              <cite>— Vlad Orlov, Brand Partnerships · Respona</cite>
+            </div>
+
+            <!-- ── Results ── -->
+            <h2 id="results">The Results</h2>
+            <div class="cs__highlights">
+              <h4>Highlights</h4>
+              <ul>
+                <li><i class="bi bi-check-circle-fill"></i> Grew from 0 to 100K monthly organic visits in 26 months</li>
+                <li><i class="bi bi-check-circle-fill"></i> 919.8% keyword growth within just the first 9 months</li>
+                <li><i class="bi bi-check-circle-fill"></i> Organic search became Respona's #1 revenue-generating channel</li>
+                <li><i class="bi bi-check-circle-fill"></i> Free trial signups and qualified leads consistently attributed to organic content</li>
+                <li><i class="bi bi-check-circle-fill"></i> Every metric identified at the start of engagement was met and exceeded</li>
+              </ul>
+            </div>
+            <p>
+              The results were exactly what a well-executed content strategy
+              should deliver. Starting from an empty slate, we built Respona's
+              organic channel into the company's primary source of qualified
+              leads and free-trial signups.
+            </p>
+
+            <!-- IMAGE 2 — Traffic growth chart screenshot -->
+            <figure class="cs__img_block"
+              data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" data-aos-duration="800">
+              <img
+                src="assets/img/casestudy/respona-traffic.png"
+                alt="Respona organic traffic growth chart — 0 to 100K monthly visits"
+              />
+              <figcaption>Organic traffic growth — Respona, 0 to 100K monthly visits over 26 months</figcaption>
+            </figure>
+
+            <p>
+              Within the first 9 months, keyword rankings grew by 919.8% — a
+              clear indicator that the strategy was working. By the end of the
+              26-month engagement, Respona was closing in on 100K monthly
+              organic visits, with organic search firmly established as the
+              company's #1 customer acquisition channel.
+            </p>
+
+            <div class="cs__inline_quote">
+              <p>"The best things are the rankings, the sense of camaraderie, and the problem-solving with zero fuss. I don't think I could have asked for a better agency to work with."</p>
+              <cite>— Vlad Orlov, Brand Partnerships · Respona</cite>
+            </div>
+
+          </div>
+        </div>
+        <!-- End Article Body -->
+
+      </div>
+    </div>
+    <!-- ─────────────────── END MAIN BODY ─────────────────── -->
+
+    <!-- ─────────────────── MORE CASE STUDIES ─────────────────── -->
+  <section class="testimonial ">
+       
+    </section>
+    <!-- ─────────────────── END MORE CASE STUDIES ─────────────────── -->
+
+
+
+    <!-- ─────────────────── FOOTER ─────────────────── -->
+ <footer class="footer">
+      <div class="container">
+
+        <!-- -------Logo and socal icon -->
+        <div class="row footer__lo_co" style="padding-top: 50px;">
+          <div class="col-12">
+            <div class="d-flex justify-content-center">
+              <a href="" class="d-flex align-items-center footer__logo">
+                <img src="assets/img/logo_white.svg" alt="" />
+                <h5>Clavix Digital</h5>
+              </a>
+            </div>
+           
+          </div>
+        </div>
+        <!-- -------Logo and socal icon -->
+        <hr class="footer__border" />
+        <!-- ---- Info -->
+        <div class="row footer__info " >
+          <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+            <div class="footer__info_address">
+              <h3 class="footer__info_group">Address</h3>
+              <p>2096 New Market, New Road North West Bengal, NY, USA</p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Our Contact</h3>
+              <ul class="footer__info_contact">
+                <li>
+                  <img src="assets/icons/Frame5.svg" alt="" />
+                  <p>clavixdigital@gmail.com</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame6.svg" alt="" />
+                  <p>+48 93939 0239</p>
+                </li>
+                <li>
+                  <img src="assets/icons/Frame7.svg" alt="" />
+                  <p>Mon - Fri 10:00 - 18:00</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Quick Links</h3>
+              <ul>
+                <li>
+                  <a href="">Home</a>
+                </li>
+                <li>
+                  <a href="">Our All Services</a>
+                </li>
+                <li>
+                  <a href="">About Clavix Digital</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+            <div>
+              <h3 class="footer__info_group">Help</h3>
+              <ul>
+                <li>
+                  <a href="">Contact Us</a>
+                </li>
+                <li>
+                  <a href="">FAQ's</a>
+                </li>
+                <li>
+                  <a href="">Privacy Pllicy</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- ---- Info -->
+
+        <div class="row footer__copyright">
+          <div class="col-12">
+            <hr class="footer__border" />
+            <p class="text-center">
+              © Copyright 2025 All Rights Reserved by <a href="">Clavix Digital</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- ─────────────────── END FOOTER ─────────────────── -->
+
+    <script src="assets/js/jquery-1.12.4.min.js"></script>
+    <script src="assets/bootstrap/bootstrap.min.js"></script>
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
